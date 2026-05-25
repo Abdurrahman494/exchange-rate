@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>گۆڕینی دراو</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    html, body {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .font-title { font-family: 'Amiri', 'Vazirmatn', serif; }
+
+    .bg-mesh {
+      background-color: #0b0b14;
+      background-image:
+        radial-gradient(at 15% 10%, rgba(168, 85, 247, 0.35) 0px, transparent 50%),
+        radial-gradient(at 85% 90%, rgba(236, 72, 153, 0.25) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(59, 130, 246, 0.18) 0px, transparent 60%);
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .field {
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid transparent;
+      transition: border-color .2s, background .2s;
+    }
+    .field:focus-within {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(168,85,247,0.55);
+    }
+
+    .num-input {
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+    }
+    .num-input::placeholder { color: rgba(255,255,255,0.25); }
+
+    .pill {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: background .15s, transform .1s;
+    }
+    .pill:active { transform: scale(0.96); background: rgba(255,255,255,0.12); }
+
+    .swap {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      box-shadow: 0 8px 24px -8px rgba(236,72,153,0.6);
+    }
+    .swap:active { transform: scale(0.92) rotate(180deg); }
+    .swap svg { transition: transform .4s; }
+
+    .fade-in { animation: fadeIn .5s ease both; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-mesh min-h-screen text-white">
+
+  <div class="min-h-screen flex flex-col px-5 pt-8 pb-6 max-w-md mx-auto fade-in">
+
+    <!-- Header -->
+    <header class="text-center mb-7">
+      <h1 class="font-title text-3xl font-bold bg-gradient-to-l from-amber-300 to-pink-300 bg-clip-text text-transparent">
+        گۆڕینی دراو
+      </h1>
+      <p class="text-white/50 text-xs mt-1">LKR ⇄ IQD</p>
+    </header>
+
+    <!-- Main Card -->
+    <main class="card rounded-3xl p-5 shadow-2xl">
+
+      <!-- LKR -->
+      <div class="field rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🇱🇰</span>
+            <span class="text-sm text-white/70">ڕۆپیی سریلانکا</span>
+          </div>
+          <span class="text-xs font-mono text-white/40">LKR</span>
+        </div>
+        <input
+          id="lkr"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          placeholder="0"
+          dir="ltr"
+          class="num-input text-3xl font-semibold text-left"
+        />
+      </div>
+
+      <!-- Swap -->
+      <div class="flex justify-center -my-3 relative z-10">
+        <button id="swap" class="swap w-11 h-11 rounded-full flex items-center justify-center text-white" aria-label="گۆڕینەوە">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 4v16M7 4l-3 4M7 4l3 4M17 20V4M17 20l-3-4M17 20l3-4"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- IQD -->
+      <div class="field rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🇮🇶</span>
+            <span class="text-sm text-white/70">دیناری عێراق</span>
+          </div>
+          <span class="text-xs font-mono text-white/40">IQD</span>
+        </div>
+        <input
+          id="iqd"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          placeholder="0"
+          dir="ltr"
+          class="num-input text-3xl font-semibold text-left"
+        />
+      </div>
+
+      <!-- Rate -->
+      <div class="mt-5 flex items-center justify-between text-xs text-white/50">
+        <span>نرخ</span>
+        <span class="font-mono text-amber-200/90">1 LKR = 4.1624 IQD</span>
+      </div>
+
+    </main>
+
+    <!-- Quick amounts -->
+    <section class="mt-5">
+      <p class="text-white/40 text-xs mb-2 px-1">بڕی خێرا (LKR)</p>
+      <div class="grid grid-cols-4 gap-2">
+        <button class="quick pill rounded-xl py-3 text-sm font-medium" data-amount="1000">1,000</button>
+        <button class="quick pill rounded-xl py-3 text-sm font-medium" data-amount="10000">10,000</button>
+        <button class="quick pill rounded-xl py-3 text-sm font-medium" data-amount="50000">50,000</button>
+        <button class="quick pill rounded-xl py-3 text-sm font-medium" data-amount="100000">100,000</button>
+      </div>
+    </section>
+
+    <!-- Spacer pushes footer down on tall screens -->
+    <div class="flex-1"></div>
+
+    <footer class="text-center text-white/30 text-[11px] mt-6">
+      بەکارهێنانی نرخی کڕینی کەسی · 2026/05
+    </footer>
+
+  </div>
+
+  <script>
+    // Rate from user's actual transaction: 100,000 LKR -> 416,235.450 IQD
+    const RATE = 416235.450 / 100000; // 4.1623545
+
+    const lkr = document.getElementById('lkr');
+    const iqd = document.getElementById('iqd');
+    const swap = document.getElementById('swap');
+
+    // ── helpers ────────────────────────────────────────────────────────
+    // Strip commas, keep digits and a single decimal point
+    function parseNum(str) {
+      if (!str) return NaN;
+      const cleaned = String(str).replace(/,/g, '').replace(/[^0-9.]/g, '');
+      const parts = cleaned.split('.');
+      const normalized = parts.length > 1
+        ? parts[0] + '.' + parts.slice(1).join('')
+        : cleaned;
+      return parseFloat(normalized);
+    }
+
+    // Format raw input string with thousands commas, preserving the user's decimal
+    function formatTyped(str) {
+      const cleaned = String(str).replace(/,/g, '').replace(/[^0-9.]/g, '');
+      if (cleaned === '') return '';
+      const parts = cleaned.split('.');
+      const intPart = parts[0].replace(/^0+(?=\d)/, '') || '0';
+      const withCommas = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      // Keep only one decimal separator, allow trailing "." while typing
+      if (parts.length === 1) {
+        return cleaned.endsWith('.') ? withCommas + '.' : withCommas;
+      }
+      const decPart = parts.slice(1).join('').slice(0, 6); // cap precision
+      return withCommas + '.' + decPart;
+    }
+
+    // Format a computed number with commas, up to 3 decimals, trim trailing zeros
+    function formatNum(n) {
+      if (!isFinite(n)) return '';
+      const rounded = Math.round(n * 1000) / 1000;
+      const [intPart, decPart] = rounded.toString().split('.');
+      const withCommas = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return decPart ? withCommas + '.' + decPart : withCommas;
+    }
+
+    // Re-format the field that's being typed in, restoring caret position
+    function reformatField(el) {
+      const before = el.value;
+      const caret  = el.selectionStart ?? before.length;
+      const commasBefore = (before.slice(0, caret).match(/,/g) || []).length;
+
+      const formatted = formatTyped(before);
+      el.value = formatted;
+
+      const commasAfter = (formatted.slice(0, caret).match(/,/g) || []).length;
+      const newCaret = Math.max(0, caret + (commasAfter - commasBefore));
+      try { el.setSelectionRange(newCaret, newCaret); } catch (e) {}
+    }
+
+    // ── events ─────────────────────────────────────────────────────────
+    lkr.addEventListener('input', () => {
+      reformatField(lkr);
+      const v = parseNum(lkr.value);
+      iqd.value = isFinite(v) ? formatNum(v * RATE) : '';
+    });
+
+    iqd.addEventListener('input', () => {
+      reformatField(iqd);
+      const v = parseNum(iqd.value);
+      lkr.value = isFinite(v) ? formatNum(v / RATE) : '';
+    });
+
+    swap.addEventListener('click', () => {
+      const a = lkr.value, b = iqd.value;
+      lkr.value = b; iqd.value = a;
+      // Recompute from LKR side so both stay consistent
+      const v = parseNum(lkr.value);
+      iqd.value = isFinite(v) ? formatNum(v * RATE) : '';
+    });
+
+    document.querySelectorAll('.quick').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lkr.value = btn.dataset.amount;
+        lkr.dispatchEvent(new Event('input'));
+      });
+    });
+
+    // Initial demo: your actual transaction
+    lkr.value = '100000';
+    lkr.dispatchEvent(new Event('input'));
+  </script>
+
+</body>
+</html>
